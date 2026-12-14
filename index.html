@@ -1,0 +1,31 @@
+<form id="login-form">
+  <input id="identifier" placeholder="Username or email" autocomplete="username" required />
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
+  <button type="submit">Log in</button>
+  <p id="login-error" role="alert" hidden></p>
+</form>
+
+<script type="module">
+  import { login, isLoggedIn } from "./js/auth.js";
+
+  if (isLoggedIn()) location.href = "profile.html";
+
+  const form = document.getElementById("login-form");
+  const errorEl = document.getElementById("login-error");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorEl.hidden = true;
+    const btn = form.querySelector("button");
+    btn.disabled = true;
+    try {
+      await login(form.identifier.value, form.password.value);
+      location.href = "profile.html";
+    } catch (err) {
+      errorEl.textContent = err.message;
+      errorEl.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
