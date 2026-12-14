@@ -1,4 +1,50 @@
 <!DOCTYPE html>
-<html>
-    <h1>Ur logged in</h1>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>My Profile</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Hello there...<span id="login">...</span></h1>
+            <button id="logout" type="button">Log out</button>
+        </header>
+
+        <p id="error" role="alert" hidden></p>
+
+        <main>
+            <section class="cards">
+                <article class="card">
+                    <h2>User</h2>
+                    <p class="value" id="user-id">...</p>
+                </article>
+
+                <article class="card">
+                    <h2>Total XP</h2>
+                    <p class="value" id="total-xp">...</p>
+                </article>
+
+                <article class="card">
+                    <h2>Audit Ratio</h2>
+                    <p class="value" id="audit-ratio">...</p>
+                    <p class="detail" id="audit-detail"></p>
+                </article>
+
+                <article class="card">
+                    <h2>Projects Passed</h2>
+                    <p class="value" id="projects">...</p>
+                </article>
+            </section>
+
+            <section class="stats">
+                <h2>Statistics</h2>
+                <div id="xp-over-time"></div>
+                <div id="xp-per-project"></div>
+            </section>
+        </main>
+
+        <script type="module" src="js/profile.js"></script>
+    </body>
 </html>
