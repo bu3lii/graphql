@@ -1,0 +1,9 @@
+{
+    user {
+        id
+        login
+        auditRatio
+        totalUp
+        totalDown
+    }
+}

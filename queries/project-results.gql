@@ -1,0 +1,12 @@
+query Results($userId: Int!) {
+    progress(
+        where: { userId: { _eq: $userId }, object: { type: { _eq: "project" } } }
+        order_by: { createdAt: asc }
+    ) {
+        grade
+        createdAt
+        object {
+            name
+        }
+    }
+}

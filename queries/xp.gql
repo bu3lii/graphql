@@ -1,0 +1,14 @@
+query Xp($userId: Int!) {
+    transaction(
+        where: { userId: { _eq: $userId }, type: { _eq: "xp" } }
+        order_by: { createdAt: asc }
+    ) {
+        amount
+        createdAt
+        path
+        object {
+            name
+            type
+        }
+    }
+}
