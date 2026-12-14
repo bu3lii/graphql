@@ -5,6 +5,7 @@ query Xp($userId: Int!) {
     ) {
         amount
         createdAt
+        eventId
         path
         object {
             name

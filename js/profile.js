@@ -2,7 +2,7 @@ import { getToken, getUserId, logout } from "./auth.js";
 import { query } from "./graphql.js";
 import { loadQuery } from "./queries.js";
 
-const MODULE_PATH = "/bahrain/bh-module/"
+const MODULE_EVENT_ID = 1829
 
 if (!getToken()) location.href = "index.html"
 
@@ -32,7 +32,7 @@ async function init() {
     ])
 
     const user = userData.user[0]
-    const xp = xpData.transaction.filter((t) => t.path.startsWith(MODULE_PATH))
+    const xp = xpData.transaction.filter((t) => t.eventId === MODULE_EVENT_ID)
     const results = resultsData.progress.filter((p) => p.grade !== null)
 
     const totalXp = xp.reduce((sum, t) => sum + t.amount, 0)
