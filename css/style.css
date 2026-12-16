@@ -1,0 +1,179 @@
+:root {
+  --bg: #0b0e12;
+  --panel: #121820;
+  --line: #1e2833;
+  --steel: #9aa7b4;
+  --text: #e6edf3;
+  --accent: #ff6a1a;
+  --data: #4fd8e8;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+/* Background: a perspective grid that drifts toward you, plus a vignette. */
+.grid-bg {
+  position: fixed;
+  inset: -50% -50% 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(600px) rotateX(55deg);
+  transform-origin: bottom;
+  animation: grid-pan 12s linear infinite;
+  opacity: 0.55;
+}
+@keyframes grid-pan { to { background-position: 0 480px; } }
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, var(--bg) 85%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Screens: stacked, fade between them. */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6vh 8vw;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+.screen.active { opacity: 1; visibility: visible; }
+
+/* Intro */
+.boot-log {
+  font-size: clamp(12px, 1.4vw, 16px);
+  line-height: 1.9;
+  color: var(--data);
+  white-space: pre-wrap;
+}
+.skip-hint {
+  position: absolute;
+  bottom: 4vh;
+  left: 8vw;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--steel);
+}
+
+/* Title */
+#screen-title { align-items: center; text-align: center; }
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(64px, 14vw, 200px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  background: linear-gradient(100deg, var(--steel) 40%, #fff 50%, var(--steel) 60%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.screen.active .title {
+  animation: title-in 1.4s ease-out, sweep 4s ease-in-out 1.4s infinite;
+}
+@keyframes title-in {
+  from { opacity: 0; letter-spacing: 0.4em; filter: blur(10px); }
+  to { opacity: 1; letter-spacing: 0.08em; filter: blur(0); }
+}
+@keyframes sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+.subtitle {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.6vw, 20px);
+  letter-spacing: 0.5em;
+  color: var(--accent);
+}
+.press-key {
+  margin-top: 10vh;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--steel);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.25; } }
+
+/* Buttons */
+.ghost-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--steel);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.15em;
+  padding: 0.6em 1.2em;
+  cursor: pointer;
+}
+.ghost-btn:hover,
+.ghost-btn:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+.audio-toggle { position: fixed; right: 3vw; bottom: 3vh; z-index: 3; }
+
+/* Stats */
+#screen-stats { justify-content: flex-start; }
+#screen-stats header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4vh;
+}
+#screen-stats h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 48px);
+  letter-spacing: 0.06em;
+}
+#error { color: var(--accent); margin-bottom: 1rem; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.card {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  padding: 1.25rem 1.5rem;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.card h2,
+.stats h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.card .value {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 32px;
+}
+.card .detail { margin-top: 0.25rem; font-size: 12px; color: var(--data); }
+.stats { margin-top: 5vh; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
