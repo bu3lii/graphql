@@ -1,9 +1,11 @@
 import { getToken, getUserId, logout } from "./auth.js";
 import { query } from "./graphql.js";
 import { loadQuery } from "./queries.js";
+import { drawXpOverTime, drawXpPerProject } from "./graphs.js";
 
 const EVENT_NAMES = {
   1829: "BH-MODULE",
+  1869: "PROMPT PISCINE",
   1648: "GO PISCINE",
   2648: "PISCINE-JS"
 }
@@ -74,4 +76,7 @@ export function renderStats(eventId) {
   setText("audit-ratio", user.auditRatio != null ? user.auditRatio.toFixed(1) : "-")
   setText("audit-detail", `${formatXP(user.totalUp)} done --- ${formatXP(user.totalDown)} Recieved`)
   setText("projects", eventResults.length ? `${passed}/${eventResults.length}` : "-")
+
+  drawXpOverTime(document.getElementById("xp-over-time"), eventXp)
+  drawXpPerProject(document.getElementById("xp-per-project"), eventXp)
 }

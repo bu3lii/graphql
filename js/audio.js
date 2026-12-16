@@ -18,7 +18,13 @@ function render() {
 
 export function playTrack(name) {
   current = tracks[name]
-  Object.values(tracks).forEach((t) => t !== current && t.pause())
+
+  // Stop and rewind every other track, so it starts from the top next time.
+  Object.values(tracks).forEach((t) => {
+    if (t === current) return
+    t.pause()
+    t.currentTime = 0
+  })
 
   if (soundOn) current.play().catch(retryOnInput)
 }
