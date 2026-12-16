@@ -1,5 +1,6 @@
 import { decodeToken, getToken, getUserId } from "./auth.js";
 import { showScreen } from "./screens.js";
+import { playTrack } from "./audio.js";
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -57,6 +58,7 @@ export async function runIntro() {
     sessionStorage.setItem("introSeen", "1")
   }
   showScreen("title")
+  playTrack("menu") // works straight away if the browser counts the login click; otherwise starts on the first key
   await sleep(400)
   await waitForInput()
 }

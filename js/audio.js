@@ -20,7 +20,19 @@ export function playTrack(name) {
   current = tracks[name]
   Object.values(tracks).forEach((t) => t !== current && t.pause())
 
-  if (soundOn) current.play().catch(() => {})
+  if (soundOn) current.play().catch(retryOnInput)
+}
+
+// Browsers may block audio until the user interacts with this page.
+// If so, start the current track on the very next key press or click.
+function retryOnInput() {
+  const retry = () => {
+    window.removeEventListener("keydown", retry, true)
+    window.removeEventListener("pointerdown", retry, true)
+    if (soundOn && current) current.play().catch(() => {})
+  }
+  window.addEventListener("keydown", retry, true)
+  window.addEventListener("pointerdown", retry, true)
 }
 
 toggle.addEventListener("pointerdown", (e) => e.stopPropagation())

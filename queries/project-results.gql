@@ -4,6 +4,7 @@ query Results($userId: Int!) {
         order_by: { createdAt: asc }
     ) {
         grade
+        eventId
         createdAt
         object {
             name

@@ -1,31 +1,65 @@
-<form id="login-form">
-  <input id="identifier" placeholder="Username or email" autocomplete="username" required />
-  <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
-  <button type="submit">Log in</button>
-  <p id="login-error" role="alert" hidden></p>
-</form>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GRAPHQL // OPS — Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-page">
+  <video id="bg-video" class="bg-video visible frozen" src="assets/start-sequence.mp4"
+         muted playsinline preload="auto" aria-hidden="true"></video>
 
-<script type="module">
-  import { login, isLoggedIn } from "./js/auth.js";
+  <main class="login">
+    <p class="login-kicker">GRAPHQL // OPS</p>
+    <h1 class="login-title">ACCESS TERMINAL</h1>
 
-  if (isLoggedIn()) location.href = "profile.html";
+    <form id="login-form" class="login-panel">
+      <label for="identifier">OPERATOR ID</label>
+      <input id="identifier" name="identifier" placeholder="Username or email" autocomplete="username" required />
 
-  const form = document.getElementById("login-form");
-  const errorEl = document.getElementById("login-error");
+      <label for="password">PASSCODE</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    errorEl.hidden = true;
+      <p id="login-error" class="login-error" role="alert" hidden></p>
+      <button type="submit" class="login-btn">AUTHENTICATE</button>
+    </form>
+  </main>
+
+  <script type="module">
+    import { login, isLoggedIn } from "./js/auth.js";
+
+    if (isLoggedIn()) location.href = "profile.html";
+
+    // Park the clip on its last frame; the CSS blurs it.
+    const video = document.getElementById("bg-video");
+    video.addEventListener("loadedmetadata", () => {
+      video.currentTime = Math.max(0, video.duration - 0.05);
+    }, { once: true });
+
+    const form = document.getElementById("login-form");
+    const errorEl = document.getElementById("login-error");
     const btn = form.querySelector("button");
-    btn.disabled = true;
-    try {
-      await login(form.identifier.value, form.password.value);
-      location.href = "profile.html";
-    } catch (err) {
-      errorEl.textContent = err.message;
-      errorEl.hidden = false;
-    } finally {
-      btn.disabled = false;
-    }
-  });
-</script>
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+      btn.disabled = true;
+      btn.textContent = "AUTHENTICATING…";
+      try {
+        await login(form.identifier.value, form.password.value);
+        location.href = "profile.html";
+      } catch (err) {
+        errorEl.textContent = `ACCESS DENIED — ${err.message}`;
+        errorEl.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "AUTHENTICATE";
+      }
+    });
+  </script>
+</body>
+</html>

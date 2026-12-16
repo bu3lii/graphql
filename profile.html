@@ -20,19 +20,43 @@
 
         <!--TITLE -->
         <section id="screen-title" class="screen" aria-label="Title screen">
-            <h1 class="title">GraphQL</h1>
-            <p class="subtitle">PROFILE OPERATIONS</p>
-            <p class="press-key">PRESS ANY KEY</p>
+            <p class="press-key">PRESS ANY BUTTON TO CONTINUE</p>
         </section>
 
         <!--Menu -->
-        <section id="screen-menu" class="screen" aria-label="Main menu"></section>
+        <section id="screen-menu" class="screen" aria-label="Main menu">
+            <div class="menu-layout">
+                <nav aria-label="Events">
+                    <p class="menu-heading">SELECT MODULE</p>
+                    <div class="menu-track">
+                        <div id="menu-bar" class="menu-bar" aria-hidden="true"></div>
+                        <ul id="menu-list" class="menu-list"></ul>
+                    </div>
+
+                    <p id="menu-error" role="alert" hidden></p>
+                </nav>
+
+                <aside class="menu-panel" aria-live="polite">
+                    <p class="panel-label">OPERATION</p>
+                    <h2 id="panel-name">...</h2>
+                    <dl id="panel-stats" class="panel-stats">
+                        <dt>XP</dt><dd id="panel-xp"></dd>
+                        <dt>PROJECTS</dt><dd id="panel-projects"></dd>
+                        <dt>XP ENTRIES</dt><dd id="panel-count"></dd>
+                        <dt>LAST ACTIVITY</dt><dd id="panel-last"></dd>
+                    </dl>
+                    <p id="panel-note" class="panel-note" hidden></p>
+                </aside>
+            </div>
+            <p class="menu-hint">↑ ↓ SELECT · ENTER CONFIRM</p>
+        </section>
 
         <!--stats -->
         <section id="screen-stats" class="screen" aria-label="Statistics">
             <header>
                 <h1>OPERATOR <span id=login>...</span></h1>
-                <button id="logout" class="ghost-btn" type="button">LOG OUT</button>
+                <h1 id="event-name">...</h1>
+                <button id="back" class="ghost-btn" type="button">ESC · BACK</button>
             </header>
 
             <p id="error" role="alert" hidden></p>
@@ -59,7 +83,6 @@
             <audio id="menu-music" src="assets/menu-music.mp3" loop preload="auto"></audio>
             <audio id="stat-music" src="assets/stat-music.mp3" loop preload="auto"></audio>
 
-            <script type="module" src="js/profile.js"></script>
             <script type="module" src="js/app.js"></script>
     </body>
 </html>
