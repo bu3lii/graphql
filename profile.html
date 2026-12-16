@@ -10,7 +10,7 @@
         <link rel="stylesheet" href="css/style.css" />
     </head>
     <body>
-        <div class="grid-bg" aria-hidden="true"></div>
+        <video id="bg-video" class="bg-video" src="assets/start-sequence.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
 
         <!-- intro -->
         <section id="screen-intro" class="screen" aria-label="Intro">
@@ -57,6 +57,7 @@
             
             <button id="audio-toggle" class="ghost-btn audio-toggle" type="button" aria-pressed="true">SOUND: ON</button>
             <audio id="menu-music" src="assets/menu-music.mp3" loop preload="auto"></audio>
+            <audio id="stat-music" src="assets/stat-music.mp3" loop preload="auto"></audio>
 
             <script type="module" src="js/profile.js"></script>
             <script type="module" src="js/app.js"></script>

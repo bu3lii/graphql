@@ -1,17 +1,26 @@
-const music = document.getElementById("menu-music")
+
+const tracks = {
+  menu: document.getElementById("menu-music"),
+  stats: document.getElementById("stat-music"),
+}
+
 const toggle = document.getElementById("audio-toggle")
 const KEY = "soundOn"
 
 let soundOn = localStorage.getItem("KEY") !== "0"
-music.volume = 0.4
+let current = null
+Object.values(tracks).forEach((t) => (t.volume = 0.4))
 
 function render() {
   toggle.textContent = `SOUND: ${soundOn ? "ON" : "OFF"}`
   toggle.setAttribute("aria-pressed", String(soundOn))
 }
 
-export function startMusic() {
-  if (soundOn) music.play().catch(() => { })
+export function playTrack(name) {
+  current = tracks[name]
+  Object.values(tracks).forEach((t) => t !== current && t.pause())
+
+  if (soundOn) current.play().catch(() => {})
 }
 
 toggle.addEventListener("pointerdown", (e) => e.stopPropagation())
@@ -21,7 +30,7 @@ toggle.addEventListener("click", () => {
   soundOn = !soundOn
 
   localStorage.setItem("KEY", soundOn ? "1" : "0")
-  soundOn ? music.play().catch(() => { }) : music.pause()
+  if (current) soundOn ? current.play().catch(() => { }) : current.pause()
   render()
 })
 
