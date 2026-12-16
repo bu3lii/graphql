@@ -1,4 +1,4 @@
-import { showScreen } from "./screens.js";
+import { showScreen } from "./screens.js"
 
 const video = document.getElementById("bg-video")
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches

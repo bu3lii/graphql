@@ -7,7 +7,7 @@ const tracks = {
 const toggle = document.getElementById("audio-toggle")
 const KEY = "soundOn"
 
-let soundOn = localStorage.getItem("KEY") !== "0"
+let soundOn = localStorage.getItem(KEY) !== "0"
 let current = null
 Object.values(tracks).forEach((t) => (t.volume = 0.4))
 
@@ -47,7 +47,7 @@ toggle.addEventListener("keydown", (e) => e.stopPropagation())
 toggle.addEventListener("click", () => {
   soundOn = !soundOn
 
-  localStorage.setItem("KEY", soundOn ? "1" : "0")
+  localStorage.setItem(KEY, soundOn ? "1" : "0")
   if (current) soundOn ? current.play().catch(() => { }) : current.pause()
   render()
 })

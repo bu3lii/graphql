@@ -1,5 +1,5 @@
-import { showScreen } from "./screens.js";
-import { formatXP } from "./profile.js"
+import { showScreen } from "./screens.js"
+import { formatXP } from "../data/format.js"
 
 let items = []
 let selected = 0

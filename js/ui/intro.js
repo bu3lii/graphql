@@ -1,6 +1,6 @@
-import { decodeToken, getToken, getUserId } from "./auth.js";
-import { showScreen } from "./screens.js";
-import { playTrack } from "./audio.js";
+import { decodeToken, getToken, getUserId } from "../api/auth.js"
+import { showScreen } from "./screens.js"
+import { playTrack } from "./audio.js"
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))

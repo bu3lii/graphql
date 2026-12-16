@@ -1,4 +1,4 @@
-import { formatXP } from "./profile.js";
+import { formatXP } from "../data/format.js"
 
 const NS = "http://www.w3.org/2000/svg"
 const W = 800
@@ -51,9 +51,7 @@ const projectName = (t) => (t.object && t.object.name) || t.path.split("/").pop(
 const fullDate = (d) => d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
 const shortDate = (d) => d.toLocaleDateString(undefined, { month: "short", year: "2-digit" })
 
-// graph 1: xp over time
-
-
+// Graph 1: XP over time (step line)
 export function drawXpOverTime(container, xp) {
   const H = 320
   let total = 0
@@ -79,7 +77,7 @@ export function drawXpOverTime(container, xp) {
   const sx = (d) => M.left + ((d.getTime() - t0) / span) * innerW
   const sy = (v) => M.top + innerH - (v / total) * innerH
 
-  // horizontal gridlines and y lables
+  // horizontal gridlines and y labels
   for (let i = 0; i <= 4; i++) {
     const v = (total * i) / 4
     svgEl("line", { x1: M.left, x2: W - M.right, y1: sy(v), y2: sy(v), class: "grid-line" }, svg)
@@ -108,7 +106,7 @@ export function drawXpOverTime(container, xp) {
   svgEl("path", { d: `${d} V ${sy(0)} Z`, class: "xp-area" }, svg)
   const line = svgEl("path", { d, class: "xp-line" }, svg)
 
-
+  // draw the line in from left to right
   const len = line.getTotalLength()
   line.style.strokeDasharray = len
   line.style.strokeDashoffset = len
@@ -148,50 +146,51 @@ export function drawXpOverTime(container, xp) {
   })  
 }
 
+// Graph 2: XP per project (top 10 bars)
 export function drawXpPerProject(container, xp) {
-  const byProject = new Map();
-  let eventTotal = 0;
+  const byProject = new Map()
+  let eventTotal = 0
   for (const t of xp) {
-    const name = projectName(t);
-    byProject.set(name, (byProject.get(name) || 0) + t.amount);
-    eventTotal += t.amount;
+    const name = projectName(t)
+    byProject.set(name, (byProject.get(name) || 0) + t.amount)
+    eventTotal += t.amount
   }
   const rows = [...byProject]
     .map(([name, amount]) => ({ name, amount }))
     .sort((a, b) => b.amount - a.amount)
-    .slice(0, 10);
+    .slice(0, 10)
 
-  const ROW = 30;
-  const H = Math.max(120, M.top + rows.length * ROW + 10);
+  const ROW = 30
+  const H = Math.max(120, M.top + rows.length * ROW + 10)
   const summary = rows.length
     ? `XP per project, top ${rows.length}: ${rows.map((r) => `${r.name} ${formatXP(r.amount)}`).join(", ")}`
-    : "XP per project: no data";
-  const { svg, tip } = frame(container, `XP per project · top ${rows.length}`, H, summary);
-  if (!rows.length) return emptyState(svg, H);
+    : "XP per project: no data"
+  const { svg, tip } = frame(container, `XP per project · top ${rows.length}`, H, summary)
+  if (!rows.length) return emptyState(svg, H)
 
-  const labelW = 190;
+  const labelW = 190
   const barMax = W - labelW - 90; // leaves room for the value after the bar
-  const max = rows[0].amount;
+  const max = rows[0].amount
 
   rows.forEach((r, i) => {
-    const y = M.top + i * ROW;
-    const width = Math.max(2, (r.amount / max) * barMax);
-    const g = svgEl("g", { class: "bar-row" }, svg);
+    const y = M.top + i * ROW
+    const width = Math.max(2, (r.amount / max) * barMax)
+    const g = svgEl("g", { class: "bar-row" }, svg)
 
-    const label = r.name.length > 24 ? `${r.name.slice(0, 23)}…` : r.name;
+    const label = r.name.length > 24 ? `${r.name.slice(0, 23)}…` : r.name
     svgEl("text", { x: labelW - 12, y: y + ROW / 2 + 4, "text-anchor": "end", class: "axis-label bar-label" }, g)
-      .textContent = label;
+      .textContent = label
 
-    const bar = svgEl("rect", { x: labelW, y: y + 6, width, height: ROW - 12, class: "bar" }, g);
+    const bar = svgEl("rect", { x: labelW, y: y + 6, width, height: ROW - 12, class: "bar" }, g)
     bar.style.animationDelay = `${i * 60}ms`; // bars grow in one after another
 
     svgEl("text", { x: labelW + width + 8, y: y + ROW / 2 + 4, class: "value-label" }, g)
-      .textContent = formatXP(r.amount);
+      .textContent = formatXP(r.amount)
 
-    const share = ((r.amount / eventTotal) * 100).toFixed(1);
+    const share = ((r.amount / eventTotal) * 100).toFixed(1)
     g.addEventListener("pointermove", (e) =>
       showTip(tip, container, e, [r.name, formatXP(r.amount), `${share}% of this operation's XP`])
-    );
-    g.addEventListener("pointerleave", () => (tip.hidden = true));
-  });
+    )
+    g.addEventListener("pointerleave", () => (tip.hidden = true))
+  })
 }

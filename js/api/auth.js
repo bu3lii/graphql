@@ -11,7 +11,7 @@ function toBase64(str) {
 
 export async function login(identifier, password) {
   if (!identifier || !password) {
-    throw new Error("Please enter you username/email and password")
+    throw new Error("Please enter your username/email and password")
   }
 
   let res
