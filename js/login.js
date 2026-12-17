@@ -2,12 +2,6 @@ import { login, isLoggedIn } from "./api/auth.js"
 
 if (isLoggedIn()) location.href = "profile.html"
 
-// Park the clip on its last frame; the CSS blurs it.
-const video = document.getElementById("bg-video")
-video.addEventListener("loadedmetadata", () => {
-  video.currentTime = Math.max(0, video.duration - 0.05)
-}, { once: true })
-
 const form = document.getElementById("login-form")
 const errorEl = document.getElementById("login-error")
 const btn = form.querySelector("button")

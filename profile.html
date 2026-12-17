@@ -28,27 +28,15 @@
             <div class="menu-layout">
                 <nav aria-label="Events">
                     <p class="menu-heading">SELECT MODULE</p>
-                    <div class="menu-track">
-                        <div id="menu-bar" class="menu-bar" aria-hidden="true"></div>
-                        <ul id="menu-list" class="menu-list"></ul>
-                    </div>
+                    <ul id="menu-list" class="menu-list"></ul>
 
                     <p id="menu-error" role="alert" hidden></p>
                 </nav>
-
-                <aside class="menu-panel" aria-live="polite">
-                    <p class="panel-label">OPERATION</p>
-                    <h2 id="panel-name">...</h2>
-                    <dl id="panel-stats" class="panel-stats">
-                        <dt>XP</dt><dd id="panel-xp"></dd>
-                        <dt>PROJECTS</dt><dd id="panel-projects"></dd>
-                        <dt>XP ENTRIES</dt><dd id="panel-count"></dd>
-                        <dt>LAST ACTIVITY</dt><dd id="panel-last"></dd>
-                    </dl>
-                    <p id="panel-note" class="panel-note" hidden></p>
-                </aside>
             </div>
-            <p class="menu-hint">↑ ↓ SELECT · ENTER CONFIRM</p>
+            <p class="menu-hint">
+                <span class="key-prompt"><kbd>↑↓</kbd> Select</span>
+                <span class="key-prompt"><kbd>ENTER</kbd> Confirm</span>
+            </p>
         </section>
 
         <!--stats -->
@@ -56,7 +44,7 @@
             <header>
                 <h1>OPERATOR <span id=login>...</span></h1>
                 <h1 id="event-name">...</h1>
-                <button id="back" class="ghost-btn" type="button">ESC · BACK</button>
+                <button id="back" class="key-prompt back-prompt" type="button"><kbd>ESC</kbd> Back</button>
             </header>
 
             <p id="error" role="alert" hidden></p>

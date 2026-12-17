@@ -1,5 +1,4 @@
 import { showScreen } from "./screens.js"
-import { formatXP } from "../data/format.js"
 
 let items = []
 let selected = 0
@@ -43,30 +42,6 @@ function select(i) {
   items.forEach((it, j) => it.btn.classList.toggle("selected", j === selected))
   if (document.activeElement !== btn) btn.focus({ preventScroll: true })
 
-  const bar = $("menu-bar")
-  bar.style.height = `${btn.offsetHeight}px`
-  bar.style.transform = `translateY(${btn.offsetTop}px) skewX(-14deg)`
-  
-  renderPanel(items[selected])
-}
-
-function renderPanel(item) {
-  const isEvent = !item.logout
-
-  $("panel-stats").hidden = !isEvent
-  $("panel-note").hidden = isEvent
-  $("panel-name").textContent = item.label
-
-  if (!isEvent) {
-    $("panel-note").textContent = "End the session and return to the access terminal"
-    return
-  }
-
-  const e = item.event
-  $("panel-xp").textContent = formatXP(e.xp)
-  $("panel-projects").textContent = e.total ? `${e.passed}/${e.total}` : "-"
-  $("panel-count").textContent = e.count
-  $("panel-last").textContent = new Date(e.last).toLocaleDateString()
 }
 
 function confirm(i) {
